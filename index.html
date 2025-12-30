@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number System Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Number System Generator</h1>
+            <p class="subtitle">Create custom sequences from any character set</p>
+        </header>
+
+        <!-- Main Form Card -->
+        <div class="form-card">
+            <form id="mainForm">
+                <div class="form-grid">
+                    <!-- Left: Character Input -->
+                    <div class="input-section">
+                        <label for="charactersInput">Character Set</label>
+                        <input 
+                            type="text" 
+                            id="charactersInput" 
+                            placeholder="Enter your characters (e.g., ABC or 0123)"
+                            required
+                        >
+                        <span class="hint">Minimum 2 unique characters</span>
+                    </div>
+
+                    <!-- Right: Mode Selection and Dynamic Field -->
+                    <div class="mode-section">
+                        <label for="modeSelect">Operation Mode</label>
+                        <select id="modeSelect" required>
+                            <option value="">Select mode...</option>
+                            <option value="generate">Generate Sequence</option>
+                            <option value="getWord">Get Word by Index</option>
+                            <option value="getIndex">Find Index of Word</option>
+                        </select>
+
+                        <!-- Dynamic Input Field -->
+                        <div id="dynamicField" class="dynamic-field"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-generate">Generate</button>
+            </form>
+
+            <!-- Status Message -->
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <div class="results-header">
+                <div>
+                    <h3>Results</h3>
+                    <span id="resultsCount" class="results-count"></span>
+                </div>
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchResults" 
+                        placeholder="Search results..." 
+                        class="search-input"
+                    >
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="results-legend">
+                <div class="legend-item">
+                    <span class="legend-color index-color"></span>
+                    <span class="legend-text">Index Number</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color value-color"></span>
+                    <span class="legend-text">Generated Value</span>
+                </div>
+            </div>
+
+            <div class="results-container">
+                <div id="resultsGrid" class="results-grid"></div>
+                <div id="noResults" class="no-results" style="display: none;">
+                    No results found matching your search.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="utility.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
