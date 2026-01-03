@@ -319,7 +319,7 @@ select {
 
 .result-row .index-number {
   font-size: 0.7em;
-  color: #94a3b8;
+  color: var(--primary);
   font-weight: 400;
   position: absolute;
   bottom: 8px;
@@ -328,7 +328,7 @@ select {
 
 .result-row .value {
   font-size: 2em;
-  color: #1e293b;result-row
+  color: #1e293b;
   font-weight: 400;
   font-family: "Courier New", monospace;
   word-break: break-all;

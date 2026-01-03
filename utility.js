@@ -11,7 +11,7 @@ function numberSystemGenerator(words, itemsWanted) {
       nums.push(`${temp}${digits[j]}`);
     }
   }
-  return nums;
+  return nums.slice(0, itemsWanted);
 }
 
 function getIndexedWord(words, index) {
@@ -19,9 +19,14 @@ function getIndexedWord(words, index) {
 }
 
 function getIndexNumber(words, word) {
-  const wordLength = word.length || 0;
-  const itemsWanted = Math.pow(words.length, wordLength);
-  const nums = numberSystemGenerator(words, itemsWanted);
-  return nums.findIndex((item) => item === word);
+  const baseLength = words.length || 0;
+  const wordLength = word.length;
+  const splitedWords = words.split("");
+  let sum = 0;
+  for (let i = wordLength - 1; i >= 0; i--) {
+    const element = word[i];
+    const number = splitedWords.indexOf(element);
+    sum += number * Math.pow(baseLength, wordLength - i - 1);
+  }
+  return sum;
 }
-
